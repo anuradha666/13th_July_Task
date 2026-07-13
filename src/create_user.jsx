@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import EmailInput from './email.input.jsx'
+import PwdInput from './pwd.input.jsx'
 
 function CreateUser() {
   const [email, setEmail] = useState('')
@@ -15,11 +16,7 @@ function CreateUser() {
 
       <label>
         Password
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <PwdInput onSuccessEvent={setPassword} />
       </label>
 
       <label>

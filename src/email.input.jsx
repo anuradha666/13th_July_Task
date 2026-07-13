@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function EmailInput({ onSuccessEvent }) {
+function EmailInput({ onSuccessEvent, onEmailCaptured }) {
   const [value, setValue] = useState('')
   const [touched, setTouched] = useState(false)
 
@@ -10,10 +10,14 @@ function EmailInput({ onSuccessEvent }) {
 
   function handleChange(e) {
     const newValue = e.target.value
+    const newValueIsValid = EMAIL_REGEX.test(newValue)
     setValue(newValue)
     setTouched(true)
-    if (EMAIL_REGEX.test(newValue) && onSuccessEvent) {
+    if (newValueIsValid && onSuccessEvent) {
       onSuccessEvent(newValue)
+    }
+    if (onEmailCaptured) {
+      onEmailCaptured(newValue, newValueIsValid)
     }
   }
 

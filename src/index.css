@@ -151,3 +151,8 @@ code {
   color: red;
   font-size: 14px;
 }
+
+.submit-success {
+  color: green;
+  font-size: 14px;
+}

@@ -4,25 +4,42 @@ import PwdInput from './pwd.input.jsx'
 import NumberInput from './number.input.jsx'
 
 function CreateUser() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [age, setAge] = useState('')
+  const [user, setUser] = useState({
+    email: '',
+    emailValid: false,
+    password: '',
+    passwordValid: false,
+    age: '',
+    ageValid: false,
+  })
+
+  function handleEmailCaptured(value, isValid) {
+    setUser((prev) => ({ ...prev, email: value, emailValid: isValid }))
+  }
+
+  function handlePasswordCaptured(value, isValid) {
+    setUser((prev) => ({ ...prev, password: value, passwordValid: isValid }))
+  }
+
+  function handleAgeCaptured(value, isValid) {
+    setUser((prev) => ({ ...prev, age: value, ageValid: isValid }))
+  }
 
   return (
     <form className="create-user-form">
       <label>
         Email
-        <EmailInput onSuccessEvent={setEmail} />
+        <EmailInput onEmailCaptured={handleEmailCaptured} />
       </label>
 
       <label>
         Password
-        <PwdInput onSuccessEvent={setPassword} />
+        <PwdInput onPasswordCaptured={handlePasswordCaptured} />
       </label>
 
       <label>
         Age
-        <NumberInput onSuccessEvent={setAge} />
+        <NumberInput onNumberCaptured={handleAgeCaptured} />
       </label>
     </form>
   )

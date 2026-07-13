@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EmailInput from './email.input.jsx'
 import PwdInput from './pwd.input.jsx'
+import NumberInput from './number.input.jsx'
 
 function CreateUser() {
   const [email, setEmail] = useState('')
@@ -21,11 +22,7 @@ function CreateUser() {
 
       <label>
         Age
-        <input
-          type="number"
-          value={age}
-          onChange={(e) => setAge(e.target.value)}
-        />
+        <NumberInput onSuccessEvent={setAge} />
       </label>
     </form>
   )

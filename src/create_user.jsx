@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EmailInput from './email.input.jsx'
 
 function CreateUser() {
   const [email, setEmail] = useState('')
@@ -9,11 +10,7 @@ function CreateUser() {
     <form>
       <label>
         Email
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <EmailInput onSuccessEvent={setEmail} />
       </label>
 
       <label>

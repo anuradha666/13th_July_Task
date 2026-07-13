@@ -8,7 +8,7 @@ function CreateUser() {
   const [age, setAge] = useState('')
 
   return (
-    <form>
+    <form className="create-user-form">
       <label>
         Email
         <EmailInput onSuccessEvent={setEmail} />
